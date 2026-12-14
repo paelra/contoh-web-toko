@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TokoKu — Contoh Toko Online by hadisl</title>
+<style>
+*{box-sizing:border-box;margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+body{background:#f7f5f0;color:#1c1917}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid #e7e0d2}
+.nav{max-width:1120px;margin:auto;padding:14px 20px;display:flex;align-items:center;gap:16px}
+.logo{font-size:24px;font-weight:900;letter-spacing:-.5px}.logo span{color:#b45309}
+.search{flex:1;display:flex;background:#fff;border:1.5px solid #e7e0d2;border-radius:999px;overflow:hidden}
+.search input{flex:1;border:0;outline:0;padding:11px 16px;font-size:15px;background:transparent}
+.cartbtn{position:relative;border:0;background:#1c1917;color:#fff;padding:11px 18px;border-radius:999px;font-weight:700;cursor:pointer}
+.badge{position:absolute;top:-7px;right:-5px;background:#dc2626;color:#fff;font-size:11px;min-width:20px;height:20px;border-radius:999px;display:grid;place-items:center;padding:0 5px}
+.hero{background:linear-gradient(135deg,#1c1917,#44403c 55%,#92400e);color:#fff}
+.hero-in{max-width:1120px;margin:auto;padding:56px 20px 64px}
+.eyebrow{color:#fbbf24;font-weight:800;letter-spacing:2px;font-size:12px;text-transform:uppercase}
+.hero h1{font-size:clamp(34px,6vw,58px);line-height:1.05;margin:12px 0;max-width:640px}
+.hero p{color:#e7e5e4;max-width:560px;line-height:1.6}
+.hero a{display:inline-block;margin-top:22px;background:#f59e0b;color:#1c1917;font-weight:800;text-decoration:none;padding:13px 24px;border-radius:999px}
+.wrap{max-width:1120px;margin:auto;padding:28px 20px 60px}
+.cats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.cat{border:1.5px solid #d6cdb8;background:#fff;padding:9px 18px;border-radius:999px;font-weight:700;cursor:pointer}
+.cat.on{background:#1c1917;color:#fff;border-color:#1c1917}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+.card{background:#fff;border-radius:18px;overflow:hidden;border:1px solid #ece5d5;box-shadow:0 4px 18px rgba(0,0,0,.05);display:flex;flex-direction:column}
+.thumb{height:160px;display:grid;place-items:center;font-size:56px;font-weight:900;color:rgba(255,255,255,.92)}
+.body{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.tag{font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#b45309}
+.name{font-weight:800;font-size:17px}.desc{color:#78716c;font-size:13.5px;line-height:1.5;flex:1}
+.price{font-size:19px;font-weight:900}.old{color:#a8a29e;text-decoration:line-through;font-size:13px;font-weight:600;margin-left:6px}
+.add{margin-top:8px;border:0;background:#f59e0b;color:#1c1917;font-weight:800;padding:12px;border-radius:12px;cursor:pointer;font-size:15px}
+.add:active{transform:scale(.98)}
+.empty{grid-column:1/-1;text-align:center;color:#78716c;padding:50px 0}
+.jasa{margin-top:56px;background:#1c1917;color:#fff;border-radius:24px;padding:36px 28px;text-align:center}
+.jasa h2{font-size:clamp(24px,4vw,34px);margin-bottom:10px}.jasa p{color:#d6d3d1;max-width:620px;margin:auto;line-height:1.6}
+.prices{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:24px 0}
+.p{background:#292524;border:1px solid #44403c;border-radius:16px;padding:18px 24px;min-width:170px}
+.p b{display:block;font-size:22px;color:#fbbf24;margin-top:4px}.p small{color:#a8a29e}
+.order{display:inline-block;background:#f59e0b;color:#1c1917;font-weight:900;text-decoration:none;padding:14px 30px;border-radius:999px}
+footer{text-align:center;padding:28px 20px 40px;color:#78716c;font-size:14px}
+footer a{color:#b45309;font-weight:700}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:30;display:none}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(400px,92vw);background:#fff;z-index:31;transform:translateX(105%);transition:.25s;display:flex;flex-direction:column}
+.drawer.open{transform:none}.overlay.open{display:block}
+.dhead{padding:18px 20px;border-bottom:1px solid #eee;display:flex;justify-content:space-between;align-items:center}
+.dhead button{border:0;background:#f5f5f4;width:34px;height:34px;border-radius:50%;font-size:16px;cursor:pointer}
+.items{flex:1;overflow:auto;padding:14px 20px}
+.item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #f5f5f4;align-items:center}
+.mini{width:52px;height:52px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:900;font-size:20px;flex:none}
+.qty{display:flex;align-items:center;gap:8px;margin-top:5px}
+.qty button{width:26px;height:26px;border-radius:50%;border:1.5px solid #d6d3d1;background:#fff;cursor:pointer;font-weight:800}
+.dfoot{padding:18px 20px;border-top:1px solid #eee}
+.row{display:flex;justify-content:space-between;margin-bottom:14px;font-size:17px}
+.wa{display:block;text-align:center;background:#16a34a;color:#fff;font-weight:900;text-decoration:none;padding:15px;border-radius:14px;font-size:16px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,80px);background:#1c1917;color:#fff;padding:12px 22px;border-radius:999px;font-weight:700;z-index:40;transition:.3s;opacity:0}
+.toast.show{transform:translate(-50%,0);opacity:1}
+</style></head><body>
+<header><div class="nav">
+<div class="logo">Toko<span>Ku</span></div>
+<div class="search"><input id="q" type="search" placeholder="Cari produk… mis. sepatu, kopi, tas"></div>
+<button class="cartbtn" onclick="toggleCart(true)">Keranjang <span class="badge" id="badge">0</span></button>
+</div></header>
+
+<section class="hero"><div class="hero-in">
+<div class="eyebrow">Contoh Toko Online</div>
+<h1>Belanja gampang, checkout langsung WhatsApp.</h1>
+<p>Katalog lengkap, pencarian cepat, keranjang belanja, dan pesanan terkirim rapi ke WhatsApp penjual. Tanpa ribet, tanpa daftar akun.</p>
+<a href="#katalog">Lihat Katalog</a>
+</div></section>
+
+<main class="wrap" id="katalog">
+<div class="cats" id="cats"></div>
+<div class="grid" id="grid"></div>
+
+<section class="jasa">
+<h2>Mau toko online seperti ini?</h2>
+<p>Web jual beli untuk usaha Anda: katalog produk, kategori, pencarian, keranjang, checkout WhatsApp. Juga landing page, web usaha, dan undangan digital. Portofolio: aplikasi MasteranMG, Tilawah Suara Hati, undangan digital, web top up game.</p>
+<div class="prices">
+<div class="p">Basic<b>Rp150.000</b><small>landing page / katalog</small></div>
+<div class="p">Standar<b>Rp300.000</b><small>toko online + checkout WA</small></div>
+<div class="p">Premium<b>Rp500.000</b><small>lengkap + fitur khusus</small></div>
+</div>
+<a class="order" href="https://lynk.id/hadisl" target="_blank" rel="noopener">Order Jasa Web di Lynk</a>
+</section>
+</main>
+
+<footer>Dibuat oleh <a href="https://lynk.id/hadisl" target="_blank" rel="noopener">hadisl</a> — jasa web designer, aplikasi Android &amp; undangan digital</footer>
+
+<div class="overlay" id="ov" onclick="toggleCart(false)"></div>
+<aside class="drawer" id="drawer">
+<div class="dhead"><b style="font-size:19px">Keranjang Belanja</b><button onclick="toggleCart(false)">✕</button></div>
+<div class="items" id="items"></div>
+<div class="dfoot">
+<div class="row"><span>Total</span><b id="total">Rp0</b></div>
+<a class="wa" id="wa" href="#" target="_blank" rel="noopener">Checkout via WhatsApp</a>
+</div></aside>
+<div class="toast" id="toast"></div>
+
+<script>
+const PRODUK=[
+{n:"Sepatu Lari Pro",k:"Fashion",h:249000,o:399000,d:"Ringan, sol empuk, cocok lari pagi & harian.",c:"linear-gradient(135deg,#dc2626,#f97316)",i:"S"},
+{n:"Tas Ransel Kulit",k:"Fashion",h:329000,o:499000,d:"Kulit sintetis premium, muat laptop 14 inci.",c:"linear-gradient(135deg,#92400e,#b45309)",i:"T"},
+{n:"Kemeja Flanel",k:"Fashion",h:139000,o:199000,d:"Bahan adem, potongan rapi, 5 pilihan warna.",c:"linear-gradient(135deg,#0f766e,#14b8a6)",i:"K"},
+{n:"Kopi Arabika 250g",k:"Kuliner",h:89000,o:120000,d:"Biji pilihan, sangrai medium, aroma kuat.",c:"linear-gradient(135deg,#44403c,#78716c)",i:"☕"},
+{n:"Madu Murni 500ml",k:"Kuliner",h:119000,o:150000,d:"Madu hutan asli, tanpa campuran gula.",c:"linear-gradient(135deg,#d97706,#f59e0b)",i:"M"},
+{n:"Keripik Singkong Balado",k:"Kuliner",h:25000,o:35000,d:"Renyah pedas manis, kemasan 200 gram.",c:"linear-gradient(135deg,#be123c,#f43f5e)",i:"K"},
+{n:"Headphone Bluetooth",k:"Elektronik",h:299000,o:549000,d:"Bass mantap, baterai 40 jam, anti air.",c:"linear-gradient(135deg,#1d4ed8,#38bdf8)",i:"H"},
+{n:"Smartwatch Sport",k:"Elektronik",h:399000,o:699000,d:"Pantau detak jantung, langkah & tidur.",c:"linear-gradient(135deg,#6d28d9,#a855f7)",i:"W"},
+{n:"Powerbank 20000mAh",k:"Elektronik",h:189000,o:299000,d:"Fast charging, bisa 4–5 kali cas HP.",c:"linear-gradient(135deg,#0369a1,#06b6d4)",i:"P"},
+{n:"Skincare Vitamin C",k:"Kecantikan",h:99000,o:159000,d:"Serum pencerah wajah, BPOM, semua jenis kulit.",c:"linear-gradient(135deg,#db2777,#fb7185)",i:"V"},
+{n:"Parfum EDP 50ml",k:"Kecantikan",h:149000,o:249000,d:"Wangi tahan 8 jam, aroma elegan.",c:"linear-gradient(135deg,#7c3aed,#ec4899)",i:"P"},
+{n:"Lipstik Matte",k:"Kecantikan",h:59000,o:89000,d:"Matte ringan, tidak bikin bibir kering.",c:"linear-gradient(135deg,#991b1b,#ef4444)",i:"L"}];
+const rp=n=>"Rp"+n.toLocaleString("id-ID");
+let kat="Semua",cart={};
+const catsEl=document.getElementById("cats"),grid=document.getElementById("grid");
+["Semua",...new Set(PRODUK.map(p=>p.k))].forEach(k=>{
+ const b=document.createElement("button");b.className="cat"+(k===kat?" on":"");b.textContent=k;
+ b.onclick=()=>{kat=k;document.querySelectorAll(".cat").forEach(x=>x.classList.toggle("on",x.textContent===k));render()};
+ catsEl.appendChild(b)});
+function render(){
+ const q=document.getElementById("q").value.toLowerCase();
+ const list=PRODUK.map((p,i)=>({...p,i})).filter(p=>(kat==="Semua"||p.k===kat)&&(p.n.toLowerCase().includes(q)||p.k.toLowerCase().includes(q)));
+ grid.innerHTML=list.length?list.map(p=>`<div class="card">
+  <div class="thumb" style="background:${p.c}">${p.i}</div>
+  <div class="body"><div class="tag">${p.k}</div><div class="name">${p.n}</div>
+  <div class="desc">${p.d}</div>
+  <div><span class="price">${rp(p.h)}</span><span class="old">${rp(p.o)}</span></div>
+  <button class="add" onclick="add(${p.i})">+ Keranjang</button></div></div>`).join("")
+  :`<div class="empty">Produk tidak ditemukan. Coba kata lain.</div>`;
+}
+document.getElementById("q").addEventListener("input",render);
+function add(i){cart[i]=(cart[i]||0)+1;sync();toast(PRODUK[i].n+" masuk keranjang")}
+function chQty(i,d){cart[i]+=d;if(cart[i]<=0)delete cart[i];sync()}
+function sync(){
+ const entries=Object.entries(cart);
+ document.getElementById("badge").textContent=entries.reduce((s,[,v])=>s+v,0);
+ const total=entries.reduce((s,[i,v])=>s+PRODUK[i].h*v,0);
+ document.getElementById("total").textContent=rp(total);
+ document.getElementById("items").innerHTML=entries.length?entries.map(([i,v])=>{const p=PRODUK[i];return `<div class="item">
+  <div class="mini" style="background:${p.c}">${p.i}</div>
+  <div style="flex:1"><b>${p.n}</b><div style="color:#78716c;font-size:13px">${rp(p.h)} × ${v} = <b style="color:#1c1917">${rp(p.h*v)}</b></div>
+  <div class="qty"><button onclick="chQty(${i},-1)">−</button><b>${v}</b><button onclick="chQty(${i},1)">+</button></div></div></div>`}).join("")
+  :`<p style="text-align:center;color:#78716c;padding:40px 0">Keranjang kosong.<br>Yuk pilih produk dulu.</p>`;
+ const lines=entries.map(([i,v])=>`• ${PRODUK[i].n} x${v} = ${rp(PRODUK[i].h*v)}`);
+ const msg=entries.length?`Halo, saya mau order:\n${lines.join("\n")}\nTotal: ${rp(total)}\nTerima kasih.`:"Halo, saya mau order.";
+ document.getElementById("wa").href="https://wa.me/?text="+encodeURIComponent(msg);
+}
+function toggleCart(open){
+ document.getElementById("drawer").classList.toggle("open",open);
+ document.getElementById("ov").classList.toggle("open",open);
+}
+let t;function toast(m){const el=document.getElementById("toast");el.textContent=m;el.classList.add("show");clearTimeout(t);t=setTimeout(()=>el.classList.remove("show"),1800)}
+render();sync();
+</script></body></html>
