@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- versi 20261214-1015 beli-sekarang -->
 <title>TokoKu — Contoh Toko Online by hadisl</title>
 <style>
 *{box-sizing:border-box;margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
@@ -23,13 +23,16 @@ header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdro
 .cat.on{background:#1c1917;color:#fff;border-color:#1c1917}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
 .card{background:#fff;border-radius:18px;overflow:hidden;border:1px solid #ece5d5;box-shadow:0 4px 18px rgba(0,0,0,.05);display:flex;flex-direction:column}
-.thumb{height:160px;display:grid;place-items:center;font-size:56px;font-weight:900;color:rgba(255,255,255,.92)}
+.thumb{height:160px;display:grid;place-items:center;font-size:84px;line-height:1;color:rgba(255,255,255,.92)}
 .body{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
 .tag{font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#b45309}
 .name{font-weight:800;font-size:17px}.desc{color:#78716c;font-size:13.5px;line-height:1.5;flex:1}
 .price{font-size:19px;font-weight:900}.old{color:#a8a29e;text-decoration:line-through;font-size:13px;font-weight:600;margin-left:6px}
 .add{margin-top:8px;border:0;background:#f59e0b;color:#1c1917;font-weight:800;padding:12px;border-radius:12px;cursor:pointer;font-size:15px}
 .add:active{transform:scale(.98)}
+.buy{margin-top:8px;border:0;background:#dc2626;color:#fff;font-weight:900;padding:13px;border-radius:12px;cursor:pointer;font-size:16px}
+.buy:active{transform:scale(.98)}
+.add{background:#fff;border:2px solid #f59e0b;color:#92400e}
 .empty{grid-column:1/-1;text-align:center;color:#78716c;padding:50px 0}
 .jasa{margin-top:56px;background:#1c1917;color:#fff;border-radius:24px;padding:36px 28px;text-align:center}
 .jasa h2{font-size:clamp(24px,4vw,34px);margin-bottom:10px}.jasa p{color:#d6d3d1;max-width:620px;margin:auto;line-height:1.6}
@@ -46,7 +49,7 @@ footer a{color:#b45309;font-weight:700}
 .dhead button{border:0;background:#f5f5f4;width:34px;height:34px;border-radius:50%;font-size:16px;cursor:pointer}
 .items{flex:1;overflow:auto;padding:14px 20px}
 .item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #f5f5f4;align-items:center}
-.mini{width:52px;height:52px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:900;font-size:20px;flex:none}
+.mini{width:52px;height:52px;border-radius:12px;display:grid;place-items:center;font-size:30px;line-height:1;flex:none}
 .qty{display:flex;align-items:center;gap:8px;margin-top:5px}
 .qty button{width:26px;height:26px;border-radius:50%;border:1.5px solid #d6d3d1;background:#fff;cursor:pointer;font-weight:800}
 .dfoot{padding:18px 20px;border-top:1px solid #eee}
@@ -173,18 +176,18 @@ footer a{color:#b45309;font-weight:700}
 
 <script>
 const PRODUK=[
-{n:"Sepatu Lari Pro",k:"Fashion",h:249000,o:399000,d:"Ringan, sol empuk, cocok lari pagi & harian.",c:"linear-gradient(135deg,#dc2626,#f97316)",i:"S"},
-{n:"Tas Ransel Kulit",k:"Fashion",h:329000,o:499000,d:"Kulit sintetis premium, muat laptop 14 inci.",c:"linear-gradient(135deg,#92400e,#b45309)",i:"T"},
-{n:"Kemeja Flanel",k:"Fashion",h:139000,o:199000,d:"Bahan adem, potongan rapi, 5 pilihan warna.",c:"linear-gradient(135deg,#0f766e,#14b8a6)",i:"K"},
+{n:"Sepatu Lari Pro",k:"Fashion",h:249000,o:399000,d:"Ringan, sol empuk, cocok lari pagi & harian.",c:"linear-gradient(135deg,#dc2626,#f97316)",i:"👟"},
+{n:"Tas Ransel Kulit",k:"Fashion",h:329000,o:499000,d:"Kulit sintetis premium, muat laptop 14 inci.",c:"linear-gradient(135deg,#92400e,#b45309)",i:"🎒"},
+{n:"Kemeja Flanel",k:"Fashion",h:139000,o:199000,d:"Bahan adem, potongan rapi, 5 pilihan warna.",c:"linear-gradient(135deg,#0f766e,#14b8a6)",i:"👕"},
 {n:"Kopi Arabika 250g",k:"Kuliner",h:89000,o:120000,d:"Biji pilihan, sangrai medium, aroma kuat.",c:"linear-gradient(135deg,#44403c,#78716c)",i:"☕"},
-{n:"Madu Murni 500ml",k:"Kuliner",h:119000,o:150000,d:"Madu hutan asli, tanpa campuran gula.",c:"linear-gradient(135deg,#d97706,#f59e0b)",i:"M"},
-{n:"Keripik Singkong Balado",k:"Kuliner",h:25000,o:35000,d:"Renyah pedas manis, kemasan 200 gram.",c:"linear-gradient(135deg,#be123c,#f43f5e)",i:"K"},
-{n:"Headphone Bluetooth",k:"Elektronik",h:299000,o:549000,d:"Bass mantap, baterai 40 jam, anti air.",c:"linear-gradient(135deg,#1d4ed8,#38bdf8)",i:"H"},
-{n:"Smartwatch Sport",k:"Elektronik",h:399000,o:699000,d:"Pantau detak jantung, langkah & tidur.",c:"linear-gradient(135deg,#6d28d9,#a855f7)",i:"W"},
-{n:"Powerbank 20000mAh",k:"Elektronik",h:189000,o:299000,d:"Fast charging, bisa 4–5 kali cas HP.",c:"linear-gradient(135deg,#0369a1,#06b6d4)",i:"P"},
-{n:"Skincare Vitamin C",k:"Kecantikan",h:99000,o:159000,d:"Serum pencerah wajah, BPOM, semua jenis kulit.",c:"linear-gradient(135deg,#db2777,#fb7185)",i:"V"},
-{n:"Parfum EDP 50ml",k:"Kecantikan",h:149000,o:249000,d:"Wangi tahan 8 jam, aroma elegan.",c:"linear-gradient(135deg,#7c3aed,#ec4899)",i:"P"},
-{n:"Lipstik Matte",k:"Kecantikan",h:59000,o:89000,d:"Matte ringan, tidak bikin bibir kering.",c:"linear-gradient(135deg,#991b1b,#ef4444)",i:"L"}];
+{n:"Madu Murni 500ml",k:"Kuliner",h:119000,o:150000,d:"Madu hutan asli, tanpa campuran gula.",c:"linear-gradient(135deg,#d97706,#f59e0b)",i:"🍯"},
+{n:"Keripik Singkong Balado",k:"Kuliner",h:25000,o:35000,d:"Renyah pedas manis, kemasan 200 gram.",c:"linear-gradient(135deg,#be123c,#f43f5e)",i:"🌶️"},
+{n:"Headphone Bluetooth",k:"Elektronik",h:299000,o:549000,d:"Bass mantap, baterai 40 jam, anti air.",c:"linear-gradient(135deg,#1d4ed8,#38bdf8)",i:"🎧"},
+{n:"Smartwatch Sport",k:"Elektronik",h:399000,o:699000,d:"Pantau detak jantung, langkah & tidur.",c:"linear-gradient(135deg,#6d28d9,#a855f7)",i:"⌚"},
+{n:"Powerbank 20000mAh",k:"Elektronik",h:189000,o:299000,d:"Fast charging, bisa 4–5 kali cas HP.",c:"linear-gradient(135deg,#0369a1,#06b6d4)",i:"🔋"},
+{n:"Skincare Vitamin C",k:"Kecantikan",h:99000,o:159000,d:"Serum pencerah wajah, BPOM, semua jenis kulit.",c:"linear-gradient(135deg,#db2777,#fb7185)",i:"✨"},
+{n:"Parfum EDP 50ml",k:"Kecantikan",h:149000,o:249000,d:"Wangi tahan 8 jam, aroma elegan.",c:"linear-gradient(135deg,#7c3aed,#ec4899)",i:"🌸"},
+{n:"Lipstik Matte",k:"Kecantikan",h:59000,o:89000,d:"Matte ringan, tidak bikin bibir kering.",c:"linear-gradient(135deg,#991b1b,#ef4444)",i:"💄"}];
 const rp=n=>"Rp"+n.toLocaleString("id-ID");
 let kat="Semua",cart={};
 const catsEl=document.getElementById("cats"),grid=document.getElementById("grid");
@@ -200,10 +203,11 @@ function render(){
   <div class="body"><div class="tag">${p.k}</div><div class="name">${p.n}</div>
   <div class="desc">${p.d}</div>
   <div><span class="price">${rp(p.h)}</span><span class="old">${rp(p.o)}</span></div>
-  <button class="add" onclick="add(${p.i})">+ Keranjang</button></div></div>`).join("")
+  <button class="buy" onclick="beli(${p.i})">🛒 Beli Sekarang</button><button class="add" onclick="add(${p.i})">+ Keranjang</button></div></div>`).join("")
   :`<div class="empty">Produk tidak ditemukan. Coba kata lain.</div>`;
 }
 document.getElementById("q").addEventListener("input",render);
+function beli(i){cart[i]=(cart[i]||0)+1;sync();toggleCart(false);renderSummary();showView("checkout")}
 function add(i){cart[i]=(cart[i]||0)+1;sync();toast(PRODUK[i].n+" masuk keranjang")}
 function chQty(i,d){cart[i]+=d;if(cart[i]<=0)delete cart[i];sync()}
 function sync(){
