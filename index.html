@@ -52,6 +52,33 @@ footer a{color:#b45309;font-weight:700}
 .dfoot{padding:18px 20px;border-top:1px solid #eee}
 .row{display:flex;justify-content:space-between;margin-bottom:14px;font-size:17px}
 .wa{display:block;text-align:center;background:#16a34a;color:#fff;font-weight:900;text-decoration:none;padding:15px;border-radius:14px;font-size:16px}
+
+.co-btn{display:block;width:100%;text-align:center;background:#f59e0b;color:#1c1917;font-weight:900;border:0;padding:15px;border-radius:14px;font-size:16px;cursor:pointer;margin-bottom:10px}
+.wa2{display:block;text-align:center;background:#fff;color:#16a34a;border:2px solid #16a34a;font-weight:800;text-decoration:none;padding:12px;border-radius:14px;font-size:15px}
+.view{display:none}.view.on{display:block}
+.co-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:22px;align-items:start}
+@media(max-width:760px){.co-grid{grid-template-columns:1fr}}
+.panel{background:#fff;border:1px solid #ece5d5;border-radius:20px;padding:24px;box-shadow:0 4px 18px rgba(0,0,0,.05)}
+.panel h2{font-size:22px;margin-bottom:16px}.panel h3{font-size:16px;margin:20px 0 10px}
+.field{margin-bottom:14px}.field label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+.field input,.field textarea{width:100%;border:1.5px solid #d6cdb8;border-radius:12px;padding:12px 14px;font-size:15px;outline:0;background:#fff}
+.field input:focus,.field textarea:focus{border-color:#f59e0b}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:520px){.f2{grid-template-columns:1fr}}
+.pay{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pay label{border:1.5px solid #d6cdb8;border-radius:14px;padding:14px;cursor:pointer;font-weight:800;display:flex;gap:10px;align-items:center}
+.pay label small{display:block;color:#78716c;font-weight:600;font-size:12px;margin-top:2px}
+.pay input{accent-color:#b45309;width:18px;height:18px}
+.pay label:has(input:checked){border-color:#f59e0b;background:#fffbeb}
+.sumrow{display:flex;justify-content:space-between;gap:14px;padding:8px 0;font-size:15px}
+.sumrow.total{border-top:2px dashed #e7e0d2;margin-top:8px;padding-top:14px;font-size:19px;font-weight:900}
+.sumitem{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #f5f5f4;font-size:14.5px}
+.bigbtn{width:100%;border:0;background:#1c1917;color:#fff;font-weight:900;padding:16px;border-radius:14px;font-size:17px;cursor:pointer;margin-top:16px}
+.backbtn{border:0;background:none;font-weight:800;color:#b45309;cursor:pointer;font-size:15px;padding:0;margin-bottom:16px}
+.success{text-align:center;max-width:640px;margin:auto}
+.check{width:84px;height:84px;border-radius:50%;background:#dcfce7;color:#16a34a;font-size:44px;display:grid;place-items:center;margin:0 auto 18px;font-weight:900}
+.orderno{display:inline-block;background:#fffbeb;border:2px dashed #f59e0b;border-radius:14px;padding:12px 22px;font-size:22px;font-weight:900;letter-spacing:1px;margin:14px 0}
+.note{color:#78716c;font-size:13.5px;line-height:1.6}
+.err{color:#dc2626;font-weight:700;font-size:14px;margin-top:10px;display:none}
 .toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,80px);background:#1c1917;color:#fff;padding:12px 22px;border-radius:999px;font-weight:700;z-index:40;transition:.3s;opacity:0}
 .toast.show{transform:translate(-50%,0);opacity:1}
 </style></head><body>
@@ -63,24 +90,71 @@ footer a{color:#b45309;font-weight:700}
 
 <section class="hero"><div class="hero-in">
 <div class="eyebrow">Contoh Toko Online</div>
-<h1>Belanja gampang, checkout langsung WhatsApp.</h1>
-<p>Katalog lengkap, pencarian cepat, keranjang belanja, dan pesanan terkirim rapi ke WhatsApp penjual. Tanpa ribet, tanpa daftar akun.</p>
+<h1>Belanja gampang, checkout langsung di web.</h1>
+<p>Katalog lengkap, pencarian cepat, keranjang belanja, checkout langsung di web dengan QRIS, transfer, e-wallet, atau COD. Tanpa ribet, tanpa daftar akun.</p>
 <a href="#katalog">Lihat Katalog</a>
 </div></section>
 
-<main class="wrap" id="katalog">
+<main class="wrap view on" id="shopView">
 <div class="cats" id="cats"></div>
 <div class="grid" id="grid"></div>
 
 <section class="jasa">
 <h2>Mau toko online seperti ini?</h2>
-<p>Web jual beli untuk usaha Anda: katalog produk, kategori, pencarian, keranjang, checkout WhatsApp. Juga landing page, web usaha, dan undangan digital. Portofolio: aplikasi MasteranMG, Tilawah Suara Hati, undangan digital, web top up game.</p>
+<p>Web jual beli untuk usaha Anda: katalog produk, kategori, pencarian, keranjang, checkout langsung di web (QRIS/transfer/e-wallet/COD) + opsi WhatsApp. Juga landing page, web usaha, dan undangan digital. Portofolio: aplikasi MasteranMG, Tilawah Suara Hati, undangan digital, web top up game.</p>
 <div class="prices">
 <div class="p">Basic<b>Rp150.000</b><small>landing page / katalog</small></div>
-<div class="p">Standar<b>Rp300.000</b><small>toko online + checkout WA</small></div>
+<div class="p">Standar<b>Rp300.000</b><small>toko online + checkout di web</small></div>
 <div class="p">Premium<b>Rp500.000</b><small>lengkap + fitur khusus</small></div>
 </div>
 <a class="order" href="https://lynk.id/hadisl" target="_blank" rel="noopener">Order Jasa Web di Lynk</a>
+</section>
+</main>
+
+<main class="wrap view" id="checkoutView">
+<button class="backbtn" onclick="showView('shop')">← Kembali belanja</button>
+<div class="co-grid">
+<section class="panel">
+<h2>Checkout</h2>
+<div class="field"><label>Nama lengkap *</label><input id="fNama" placeholder="Nama penerima"></div>
+<div class="field"><label>No. WhatsApp *</label><input id="fWa" inputmode="tel" placeholder="08xxxxxxxxxx"></div>
+<div class="field"><label>Alamat lengkap *</label><textarea id="fAlamat" rows="3" placeholder="Jalan, nomor rumah, RT/RW, kelurahan, kecamatan"></textarea></div>
+<div class="f2">
+<div class="field"><label>Kota/Kabupaten *</label><input id="fKota" placeholder="Kota tujuan"></div>
+<div class="field"><label>Kode pos</label><input id="fPos" inputmode="numeric" placeholder="Kode pos"></div>
+</div>
+<div class="field"><label>Catatan (opsional)</label><input id="fCatatan" placeholder="Mis. titip satpam"></div>
+<h3>Pilih pembayaran</h3>
+<div class="pay" id="payList">
+<label><input type="radio" name="pay" value="QRIS" checked><span>QRIS<small>Scan semua e-wallet & m-banking</small></span></label>
+<label><input type="radio" name="pay" value="Transfer Bank"><span>Transfer Bank<small>BCA / BRI / Mandiri / DANA</small></span></label>
+<label><input type="radio" name="pay" value="E-Wallet"><span>E-Wallet<small>OVO / DANA / GoPay / ShopeePay</small></span></label>
+<label><input type="radio" name="pay" value="COD"><span>COD<small>Bayar saat barang sampai</small></span></label>
+</div>
+<p class="err" id="coErr"></p>
+</section>
+<aside class="panel">
+<h2>Ringkasan Order</h2>
+<div id="sumItems"></div>
+<div class="sumrow"><span>Subtotal</span><b id="sumSub">Rp0</b></div>
+<div class="sumrow"><span>Ongkir</span><b id="sumOngkir">Rp0</b></div>
+<div class="sumrow total"><span>Total Bayar</span><span id="sumTotal">Rp0</span></div>
+<button class="bigbtn" onclick="buatPesanan()">Buat Pesanan</button>
+<p class="note" style="margin-top:12px;text-align:center">atau <a id="wa2" href="#" target="_blank" rel="noopener" style="color:#16a34a;font-weight:800">checkout via WhatsApp</a></p>
+</aside>
+</div>
+</main>
+
+<main class="wrap view" id="successView">
+<section class="panel success">
+<div class="check">✓</div>
+<h2 style="font-size:28px">Pesanan Berhasil Dibuat!</h2>
+<p class="note">Simpan nomor order ini untuk cek status pesanan Anda.</p>
+<div class="orderno" id="orderNo">TK-00000000-0000</div>
+<div id="successDetail" style="text-align:left;margin:10px 0"></div>
+<p class="note" id="payInfo"></p>
+<button class="bigbtn" onclick="showView('shop')">Kembali Belanja</button>
+<p class="note" style="margin-top:14px">Contoh demo toko online by hadisl — pembayaran pada contoh ini belum terhubung ke payment gateway asli.</p>
 </section>
 </main>
 
@@ -92,7 +166,8 @@ footer a{color:#b45309;font-weight:700}
 <div class="items" id="items"></div>
 <div class="dfoot">
 <div class="row"><span>Total</span><b id="total">Rp0</b></div>
-<a class="wa" id="wa" href="#" target="_blank" rel="noopener">Checkout via WhatsApp</a>
+<button class="co-btn" onclick="keCheckout()">Checkout Langsung di Web</button>
+<a class="wa2" id="wa" href="#" target="_blank" rel="noopener">Checkout via WhatsApp</a>
 </div></aside>
 <div class="toast" id="toast"></div>
 
@@ -150,5 +225,61 @@ function toggleCart(open){
  document.getElementById("ov").classList.toggle("open",open);
 }
 let t;function toast(m){const el=document.getElementById("toast");el.textContent=m;el.classList.add("show");clearTimeout(t);t=setTimeout(()=>el.classList.remove("show"),1800)}
+
+const ONGKIR=15000;
+function cartEntries(){return Object.entries(cart)}
+function cartTotal(){return cartEntries().reduce((s,[i,v])=>s+PRODUK[i].h*v,0)}
+function showView(v){
+ document.getElementById("shopView").classList.toggle("on",v==="shop");
+ document.getElementById("checkoutView").classList.toggle("on",v==="checkout");
+ document.getElementById("successView").classList.toggle("on",v==="success");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function keCheckout(){
+ if(!cartEntries().length){toast("Keranjang masih kosong");return}
+ toggleCart(false);renderSummary();showView("checkout");
+}
+function renderSummary(){
+ const entries=cartEntries(),sub=cartTotal(),ongkir=sub>=500000?0:ONGKIR;
+ document.getElementById("sumItems").innerHTML=entries.map(([i,v])=>`<div class="sumitem"><span>${PRODUK[i].n} <b>×${v}</b></span><b>${rp(PRODUK[i].h*v)}</b></div>`).join("");
+ document.getElementById("sumSub").textContent=rp(sub);
+ document.getElementById("sumOngkir").textContent=ongkir?rp(ongkir):"GRATIS";
+ document.getElementById("sumTotal").textContent=rp(sub+ongkir);
+ document.getElementById("wa2").href=document.getElementById("wa").href;
+}
+function buatPesanan(){
+ const nama=document.getElementById("fNama").value.trim(),
+ wa=document.getElementById("fWa").value.trim(),
+ alamat=document.getElementById("fAlamat").value.trim(),
+ kota=document.getElementById("fKota").value.trim(),
+ pos=document.getElementById("fPos").value.trim(),
+ catatan=document.getElementById("fCatatan").value.trim(),
+ pay=document.querySelector('input[name="pay"]:checked').value,
+ err=document.getElementById("coErr");
+ if(!cartEntries().length){err.textContent="Keranjang kosong.";err.style.display="block";return}
+ if(!nama||!wa||!alamat||!kota){err.textContent="Lengkapi nama, no. WhatsApp, alamat, dan kota dulu ya.";err.style.display="block";return}
+ err.style.display="none";
+ const sub=cartTotal(),ongkir=sub>=500000?0:ONGKIR,total=sub+ongkir;
+ const d=new Date(),pad=n=>String(n).padStart(2,"0");
+ const no=`TK-${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}-${Math.floor(1000+Math.random()*9000)}`;
+ const items=cartEntries().map(([i,v])=>`<div class="sumitem"><span>${PRODUK[i].n} ×${v}</span><b>${rp(PRODUK[i].h*v)}</b></div>`).join("");
+ document.getElementById("orderNo").textContent=no;
+ document.getElementById("successDetail").innerHTML=items+
+  `<div class="sumrow"><span>Subtotal</span><b>${rp(sub)}</b></div>
+   <div class="sumrow"><span>Ongkir</span><b>${ongkir?rp(ongkir):"GRATIS"}</b></div>
+   <div class="sumrow total"><span>Total Bayar</span><span>${rp(total)}</span></div>
+   <div class="sumrow"><span>Pembayaran</span><b>${pay}</b></div>
+   <div class="sumrow"><span>Penerima</span><b>${nama}</b></div>
+   <div class="sumrow"><span>WhatsApp</span><b>${wa}</b></div>
+   <div class="sumrow"><span>Alamat</span><b style="text-align:right;max-width:60%">${alamat}, ${kota}${pos?" "+pos:""}</b></div>`+
+  (catatan?`<div class="sumrow"><span>Catatan</span><b>${catatan}</b></div>`:"");
+ const info={
+  "QRIS":"Silakan scan QRIS yang dikirim penjual ke WhatsApp Anda, lalu kirim bukti bayar dengan menyebut nomor order.",
+  "Transfer Bank":"Silakan transfer sesuai total ke rekening penjual yang dikirim ke WhatsApp Anda, lalu kirim bukti transfer dengan menyebut nomor order.",
+  "E-Wallet":"Silakan bayar ke e-wallet penjual yang dikirim ke WhatsApp Anda, lalu kirim bukti bayar dengan menyebut nomor order.",
+  "COD":"Siapkan uang pas saat kurir tiba. Pesanan akan dikonfirmasi penjual via WhatsApp."};
+ document.getElementById("payInfo").textContent=info[pay];
+ cart={};sync();showView("success");
+}
 render();sync();
 </script></body></html>
